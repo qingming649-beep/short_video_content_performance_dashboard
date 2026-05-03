@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>短视频内容表现分析看板</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="https://cdn.jsdelivr.net/npm/echarts@5.4.3/dist/echarts.min.js"></script>
+</head>
+<body>
+    <div class="dashboard-container">
+        <header class="dashboard-header">
+            <h1>短视频内容表现分析看板</h1>
+            <div class="header-info">
+                <span>数据更新时间: 2026-05-02 14:30:00</span>
+                <span class="data-range">数据范围: 近30天</span>
+            </div>
+        </header>
+
+        <!-- 风险提示区 -->
+        <section id="risk-alerts" class="risk-alerts">
+            <h2>风险提示</h2>
+            <div id="alerts-container" class="alerts-container">
+                <!-- 动态填充 -->
+            </div>
+        </section>
+
+        <!-- 概览统计 -->
+        <section id="overview" class="overview-section">
+            <h2>数据概览</h2>
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-value" id="total-videos">0</div>
+                    <div class="stat-label">视频总数</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="total-plays">0</div>
+                    <div class="stat-label">总播放量</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avg-interaction">0%</div>
+                    <div class="stat-label">平均互动率</div>
+                </div>
+                <div class="stat-card">
+                    <div class="stat-value" id="avg-completion">0%</div>
+                    <div class="stat-label">平均完播率</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 图表区域 -->
+        <section class="charts-section">
+            <div class="chart-row">
+                <div class="chart-container">
+                    <h3>标签视频表现分布</h3>
+                    <div id="tag-performance-chart" class="chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>互动率排行</h3>
+                    <div id="interaction-rank-chart" class="chart"></div>
+                </div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-container">
+                    <h3>完播率排行</h3>
+                    <div id="completion-rank-chart" class="chart"></div>
+                </div>
+                <div class="chart-container">
+                    <h3>播放量与互动率关系</h3>
+                    <div id="play-interaction-chart" class="chart"></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 异常详情 -->
+        <section id="anomalies-section" class="anomalies-section">
+            <h2>异常详情</h2>
+            <div id="anomalies-container" class="anomalies-container">
+                <!-- 动态填充 -->
+            </div>
+        </section>
+
+        <!-- 视频列表 -->
+        <section class="video-list-section">
+            <h2>视频详情列表</h2>
+            <div class="table-container">
+                <table id="video-table" class="video-table">
+                    <thead>
+                        <tr>
+                            <th>视频标题</th>
+                            <th>账号名称</th>
+                            <th>发布时间</th>
+                            <th>视频时长</th>
+                            <th>播放量</th>
+                            <th>点赞数</th>
+                            <th>评论数</th>
+                            <th>转发数</th>
+                            <th>完播率</th>
+                            <th>互动率</th>
+                            <th>内容标签</th>
+                        </tr>
+                    </thead>
+                    <tbody id="video-tbody">
+                        <!-- 动态填充 -->
+                    </tbody>
+                </table>
+            </div>
+        </section>
+    </div>
+
+    <script src="data.js"></script>
+    <script src="logic.js"></script>
+    <script src="anomalies.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
